@@ -26,7 +26,7 @@ class User:
         password: str | None = None,
     ) -> None:
         self.username: str = username
-        self.email = email  
+        self.email = email
         self.role: str = role
         self.active: bool = active
         self.__password_hash: bytes = b""
@@ -95,7 +95,9 @@ class Admin(User):
         permissions: set[str] | list[str] | None = None,
     ) -> None:
         super().__init__(username, email, role=role, active=active, password=password)
-        self.permissions: set[str] = set(permissions) if permissions is not None else set()
+        self.permissions: set[str] = (
+            set(permissions) if permissions is not None else set()
+        )
 
     def grant_permission(self, permission: str) -> None:
         """Надає адміністратору вказаний дозвіл."""
@@ -130,7 +132,9 @@ class Session:
         now = datetime.now(timezone.utc)
         self.ip: str = ip
         self.login_time: datetime = login_time if login_time is not None else now
-        self.last_activity: datetime = last_activity if last_activity is not None else now
+        self.last_activity: datetime = (
+            last_activity if last_activity is not None else now
+        )
 
     def touch(self) -> None:
         """Оновлює час останньої активності до поточного часу UTC."""
@@ -237,11 +241,15 @@ class UserAccount:
             self.user = value
         elif key == "session":
             if value is not None and not isinstance(value, Session):
-                raise TypeError("Значення для ключа 'session' має бути Session або None.")
+                raise TypeError(
+                    "Значення для ключа 'session' має бути Session або None."
+                )
             self.session = value
         elif key == "audit_log":
             if not isinstance(value, AuditLog):
-                raise TypeError("Значення для ключа 'audit_log' має бути екземпляром AuditLog.")
+                raise TypeError(
+                    "Значення для ключа 'audit_log' має бути екземпляром AuditLog."
+                )
             self.audit_log = value
         else:
             raise KeyError(f"Доступ заборонено або невідомий ключ: '{key}'")
