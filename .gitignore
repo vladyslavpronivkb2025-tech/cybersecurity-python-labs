@@ -222,3 +222,8 @@ __marimo__/
 __pycache__/
 *.pyc
 .ruff_cache/
+
+laba3/data/*.sqlite3
+laba3/data/*.sqlite3-*
+laba3/data/*.db
+laba3/data/*.db-*
