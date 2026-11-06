@@ -26,7 +26,7 @@ def create_category(name: str) -> dict[str, Any]:
     with closing(get_connection()) as conn:
         try:
             with conn:
-                cursor = conn.execute(
+                cursor = conn.execute( 
                     "INSERT INTO categories (name) VALUES (?)", (name,)
                 )
                 cat_id = cursor.lastrowid
